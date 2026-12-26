@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Gece Maçı: online halı saha futbolu</title>
+<meta name="description" content="Tarayıcıda oynanan online 3D halı saha futbolu. Oda kur, linki arkadaşına at, maç başlasın.">
+<meta property="og:title" content="Gece Maçı"><meta property="og:description" content="Halı sahada yer var, gel."><meta property="og:type" content="website">
+<meta name="theme-color" content="#12142e">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="menu" class="screen">
+  <h1>GECE <br>MAÇI</h1>
+  <p class="tag" data-t="tag"></p>
+  <label class="field"><span data-t="name"></span><input id="name" maxlength="14" autocomplete="off" spellcheck="false" data-ph="namePh"></label>
+  <div class="acts">
+    <button id="solo" class="btn main"><b data-t="solo"></b><small data-t="soloSub"></small></button>
+    <button id="quick" class="btn"><b data-t="quick"></b><small data-t="quickSub"></small></button>
+    <button id="create" class="btn"><b data-t="create"></b><small data-t="createSub"></small></button>
+  </div>
+  <form id="joinf"><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" data-ph="codePh"><button class="btn slim" data-t="join"></button></form>
+  <p id="msg" role="alert"></p>
+  <div class="opts" id="soloOpts"></div>
+  <nav class="foot"><button id="howb" class="link" data-t="how"></button><button id="snd" class="link"></button><button id="lang" class="link"></button></nav>
+  <p class="fine" data-t="p2p"></p>
+</main>
+
+<section id="lobby" class="screen" hidden>
+  <header><span data-t="room"></span><strong id="lcode"></strong><button id="share" class="btn slim" data-t="share"></button></header>
+  <div class="teams"><div class="team t0"><h2 data-t="t0"></h2><ol id="r0"></ol></div><div class="team t1"><h2 data-t="t1"></h2><ol id="r1"></ol></div></div>
+  <div class="opts" id="lobbyOpts"></div>
+  <p id="lwait" data-t="wait"></p>
+  <div class="row"><button id="start" class="btn main slim"><b data-t="start"></b></button><button id="swap" class="btn slim" data-t="switch"></button><button id="lleave" class="link" data-t="leave"></button></div>
+</section>
+
+<section id="hud" hidden>
+  <div id="board"><span class="n t0" data-t="t0"></span><b id="s0">0</b><time id="clock">3:00</time><b id="s1">0</b><span class="n t1" data-t="t1"></span></div>
+  <div id="corner"><span id="net"></span><button id="snd2" class="link"></button><button id="hleave" class="link" data-t="leave"></button></div>
+  <div id="stam"><span data-t="stamina"></span><i><u></u></i></div>
+  <div id="big" aria-live="polite"><b></b><span></span></div>
+  <div id="feed" aria-live="polite"></div>
+  <div id="keys"></div>
+  <div id="pad"><button data-b="SHOOT" data-t="shoot"></button><button data-b="PASS" data-t="pass"></button><button data-b="TACKLE" data-t="tackle"></button></div>
+  <div id="stick"><i id="knob"></i></div>
+</section>
+
+<section id="end" hidden><div class="card">
+  <h2 id="etitle"></h2><div class="final"><b id="e0"></b><i></i><b id="e1"></b></div><ul id="goals"></ul>
+  <p id="einfo"></p><div class="row"><button id="again" class="btn main slim"><b></b></button><button id="tolobby" class="btn slim" data-t="toLobby"></button><button id="eleave" class="link" data-t="leave"></button></div>
+</div></section>
+
+<section id="busy" hidden><div class="card"><p id="btxt"></p><button id="bcancel" class="link" data-t="cancel"></button></div></section>
+<dialog id="how"><h2 data-t="how"></h2><dl id="hk"></dl><ul id="ht"></ul><button class="btn slim" id="howc" data-t="back"></button></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

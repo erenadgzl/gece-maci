@@ -1,0 +1,6 @@
+import { chromium } from 'playwright-core'; import { mkdirSync } from 'node:fs'; mkdirSync('test/shots', { recursive: true });
+const url = process.argv[2] || 'http://localhost:4179/', b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+const run = async (n, o) => { const c = await b.newContext({ locale: 'tr-TR', ...o }), p = await c.newPage(); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(n, m.text())); p.on('pageerror', (e) => console.log(n, 'PAGEERR', e.message));
+  await p.goto(url); await p.waitForTimeout(3500); await p.screenshot({ path: `test/shots/${n}-menu.png` }); await p.fill('#name', 'Deniz'); await p.click('#solo'); await p.waitForTimeout(6500); await p.screenshot({ path: `test/shots/${n}-play.png` });
+  console.log(n, await p.evaluate(() => ({ fps: __gm.view.fps, pr: __gm.view.pr, calls: __gm.view.gl.info.render.calls, tris: __gm.view.gl.info.render.triangles }))); await c.close(); };
+await Promise.all([run('desk', { viewport: { width: 1366, height: 768 } }), run('land', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), run('port', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 })]); await b.close();
